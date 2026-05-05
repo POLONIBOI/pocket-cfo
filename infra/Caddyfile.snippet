@@ -1,0 +1,24 @@
+# Append to /etc/caddy/Caddyfile, alongside the existing dunes vhosts.
+# Caddy auto-provisions Let's Encrypt certs on first request.
+#
+# Pre-create the log file so Caddy's user can write to it:
+#   sudo touch /var/log/caddy/pocketcfo.log
+#   sudo chown caddy:caddy /var/log/caddy/pocketcfo.log
+
+pocketcfo.org, www.pocketcfo.org {
+    reverse_proxy 127.0.0.1:3100
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+
+    encode gzip zstd
+
+    log {
+        output file /var/log/caddy/pocketcfo.log
+        format json
+    }
+}

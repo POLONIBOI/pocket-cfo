@@ -1,0 +1,6 @@
+# Always check out shell scripts and Linux-side config with LF endings,
+# regardless of the host OS — Windows CRLF would break execution on the server.
+*.sh         text eol=lf
+*.service    text eol=lf
+Caddyfile*   text eol=lf
+Dockerfile   text eol=lf

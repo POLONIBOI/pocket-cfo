@@ -1,0 +1,25 @@
+[Unit]
+Description=Pocket CFO — Next.js demo (port 3100)
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=deploy
+Group=deploy
+WorkingDirectory=/opt/pocket-cfo/repo
+Environment=NODE_ENV=production
+# Bind to loopback only — Caddy fronts everything publicly.
+ExecStart=/usr/bin/node /opt/pocket-cfo/repo/node_modules/next/dist/bin/next start -p 3100 -H 127.0.0.1
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+# Light hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target
